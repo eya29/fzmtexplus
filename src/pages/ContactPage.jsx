@@ -66,7 +66,7 @@ export default function ContactPage() {
     "mt-2 w-full border border-rule bg-white/60 px-4 py-3 outline-none focus:border-accent";
   function updateValue(key, value) {
     setValues((current) => ({ ...current, [key]: value }));
-    setState((current) => (current === "validation" ? "idle" : current));
+    setState((current) => (current === "sending" ? current : "idle"));
   }
   return (
     <>
