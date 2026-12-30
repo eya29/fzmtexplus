@@ -17,7 +17,7 @@ export default function SiteHeader() {
   ];
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-ink/80 text-white backdrop-blur-md"
+      className="site-header dark-surface fixed inset-x-0 top-0 z-50 border-b border-white/20 bg-ink/80 text-white backdrop-blur-md"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
