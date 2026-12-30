@@ -20,16 +20,21 @@ function NotFound() {
     <section className="content-wrap flex min-h-[70vh] flex-col justify-center py-32">
       <span className="font-editorial text-8xl text-accent">404</span>
       <h1 className="mt-5 text-5xl">{text.nav[0]}</h1>
+      <p className="mb-8 mt-2 text-muted">{text.accessibility.notFound}</p>
       <CallToAction />
     </section>
   );
 }
 function SiteRoutes() {
+  const { text } = useLanguage();
   return (
     <>
       <TopReset />
+      <a className="skip-link" href="#main-content">
+        {text.accessibility.skipToContent}
+      </a>
       <SiteHeader />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route element={<HomePage />} path="/" />
           <Route element={<ContentPage page="services" />} path="/services" />
