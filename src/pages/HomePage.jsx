@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       <section className="dark-surface relative flex min-h-[94svh] items-end overflow-hidden bg-ink text-white">
         <img
-          alt="FZMTEX+ factory floor"
+          alt={text.homeImageAlt[0]}
           className="absolute inset-0 size-full object-cover"
           fetchPriority="high"
           src="/images/factory-01.jpg"
@@ -79,7 +79,7 @@ export default function HomePage() {
       </section>
       <section className="grid lg:grid-cols-2">
         <img
-          alt="FZMTEX+ workshop"
+          alt={text.homeImageAlt[1]}
           className="min-h-80 w-full object-cover"
           loading="lazy"
           src="/images/factory-05.jpg"

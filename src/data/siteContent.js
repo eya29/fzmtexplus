@@ -83,6 +83,10 @@ const shared = {
     intro:
       "From pattern to packed carton, every stage of your garment is made and checked in Bekalta, Monastir.",
     homeKicker: "Tunisia · Knitwear manufacturing",
+    homeImageAlt: [
+      "Knitwear production floor at FZMTEX+",
+      "Garment workshop at FZMTEX+",
+    ],
     aboutTitle:
       "A manufacturing partner for brands that need a reliable factory.",
     aboutText:
@@ -178,6 +182,10 @@ const shared = {
     intro:
       "Du patron au carton emballé, chaque étape de votre vêtement est réalisée et contrôlée à Bekalta, Monastir.",
     homeKicker: "Tunisie · Fabrication de maille",
+    homeImageAlt: [
+      "Atelier de production de maille de FZMTEX+",
+      "Atelier de confection de FZMTEX+",
+    ],
     aboutTitle:
       "Un partenaire de fabrication pour les marques en quête de fiabilité.",
     aboutText:
@@ -266,6 +274,10 @@ const shared = {
     intro:
       "من الباترون إلى الكرتون، تُصنع كل مرحلة من ملابسكم وتُفحص في بقالطة، المنستير.",
     homeKicker: "تونس · تصنيع التريكو",
+    homeImageAlt: [
+      "أرضية إنتاج التريكو في مصنع FZMTEX+",
+      "ورشة الخياطة في مصنع FZMTEX+",
+    ],
     aboutTitle: "شريك تصنيع للعلامات التجارية التي تبحث عن مصنع موثوق.",
     aboutText:
       "نجمع تطوير المنتج والباترون والقص والخياطة والتشطيب ومراقبة الجودة ضمن مسار واحد.",
