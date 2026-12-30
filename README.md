@@ -34,4 +34,12 @@ npm run api:dev
 
 Run the API in a second terminal when using the contact form. Configure SMTP values in `.env` to enable contact delivery. Vite proxies `/api` calls to `http://127.0.0.1:8000`. The health endpoint is `/api/health`; FastAPI docs are at `http://127.0.0.1:8000/docs`. Port `8000` serves the API, not the website.
 
+For both servers in one terminal, activate the virtual environment and install the Python requirements as above, then run:
+
+```sh
+npm run dev:all
+```
+
+Open [http://localhost:5173/](http://localhost:5173/) for the website. Press `Ctrl+C` to stop both servers.
+
 `PROJECT_SUMMARY.md` contains the website overview. The original reference is preserved in `design/`, and its embedded factory photos are extracted to `public/images/`.
