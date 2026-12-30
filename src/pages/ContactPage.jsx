@@ -91,95 +91,99 @@ export default function ContactPage() {
             +216 50 621 809
           </a>
         </aside>
-        <form
-          aria-busy={state === "sending"}
-          className="grid gap-5 sm:grid-cols-2"
-          onSubmit={submit}
-        >
-          {keys.map((key, index) => (
-            <label
-              className={`text-sm font-semibold ${index > 3 ? "sm:col-span-2" : ""}`}
-              key={key}
-            >
-              {text.form[index]}
-              {index < 4 ? (
-                <input
-                  className={field}
-                  maxLength={fieldLimits[key]}
-                  name={key}
-                  onChange={(event) => updateValue(key, event.target.value)}
-                  required={index === 0 || index === 2}
-                  autoComplete={
-                    key === "name"
-                      ? "name"
-                      : key === "company"
-                        ? "organization"
-                        : key === "email"
-                          ? "email"
-                          : "tel"
-                  }
-                  type={
-                    key === "email" ? "email" : key === "phone" ? "tel" : "text"
-                  }
-                  value={values[key]}
-                />
-              ) : index === 4 ? (
-                <select
-                  className={field}
-                  name={key}
-                  onChange={(event) => updateValue(key, event.target.value)}
-                  value={values[key]}
-                >
-                  <option value="">—</option>
-                  {text.stages.map((stage) => (
-                    <option key={stage} value={stage}>
-                      {stage}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <textarea
-                  className={field}
-                  maxLength={3000}
-                  name={key}
-                  onChange={(event) => updateValue(key, event.target.value)}
-                  rows="4"
-                  value={values[key]}
-                />
-              )}
-            </label>
-          ))}
-          <label
-            aria-hidden="true"
-            className="sr-only"
-            htmlFor="contact-website"
-          >
-            Website
-            <input
-              autoComplete="off"
-              id="contact-website"
-              name="website"
-              onChange={(event) => updateValue("website", event.target.value)}
-              tabIndex={-1}
-              value={values.website}
-            />
-          </label>
-          <button
-            className="w-fit rounded-full bg-ink px-6 py-3 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-60"
+        <form aria-busy={state === "sending"} onSubmit={submit}>
+          <fieldset
+            className="m-0 grid min-w-0 gap-5 border-0 p-0 sm:grid-cols-2"
             disabled={state === "sending"}
-            type="submit"
           >
-            {state === "sending" ? text.sending : text.form[7]}
-          </button>
-          <p aria-live="polite" className="sm:col-span-2">
-            {state === "validation"
-              ? text.detailsRequired
-              : state === "sent"
-                ? text.sent
-                : state === "error"
-                  ? text.error
-                  : ""}
-          </p>
+            {keys.map((key, index) => (
+              <label
+                className={`text-sm font-semibold ${index > 3 ? "sm:col-span-2" : ""}`}
+                key={key}
+              >
+                {text.form[index]}
+                {index < 4 ? (
+                  <input
+                    className={field}
+                    maxLength={fieldLimits[key]}
+                    name={key}
+                    onChange={(event) => updateValue(key, event.target.value)}
+                    required={index === 0 || index === 2}
+                    autoComplete={
+                      key === "name"
+                        ? "name"
+                        : key === "company"
+                          ? "organization"
+                          : key === "email"
+                            ? "email"
+                            : "tel"
+                    }
+                    type={
+                      key === "email"
+                        ? "email"
+                        : key === "phone"
+                          ? "tel"
+                          : "text"
+                    }
+                    value={values[key]}
+                  />
+                ) : index === 4 ? (
+                  <select
+                    className={field}
+                    name={key}
+                    onChange={(event) => updateValue(key, event.target.value)}
+                    value={values[key]}
+                  >
+                    <option value="">—</option>
+                    {text.stages.map((stage) => (
+                      <option key={stage} value={stage}>
+                        {stage}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <textarea
+                    className={field}
+                    maxLength={3000}
+                    name={key}
+                    onChange={(event) => updateValue(key, event.target.value)}
+                    rows="4"
+                    value={values[key]}
+                  />
+                )}
+              </label>
+            ))}
+            <label
+              aria-hidden="true"
+              className="sr-only"
+              htmlFor="contact-website"
+            >
+              Website
+              <input
+                autoComplete="off"
+                id="contact-website"
+                name="website"
+                onChange={(event) => updateValue("website", event.target.value)}
+                tabIndex={-1}
+                value={values.website}
+              />
+            </label>
+            <button
+              className="w-fit rounded-full bg-ink px-6 py-3 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-60"
+              type="submit"
+            >
+              {state === "sending" ? text.sending : text.form[7]}
+            </button>
+            <p aria-live="polite" className="sm:col-span-2">
+              {state === "validation"
+                ? text.detailsRequired
+                : state === "sent"
+                  ? text.sent
+                  : state === "error"
+                    ? text.error
+                    : ""}
+            </p>
+          </fieldset>
         </form>
       </section>
     </>
