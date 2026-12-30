@@ -153,7 +153,7 @@ export default function ContactPage() {
                     }
                     aria-invalid={state === "validation" && detailsMissing}
                     className={field}
-                    maxLength={3000}
+                    maxLength={fieldLimits[key]}
                     name={key}
                     onChange={(event) => updateValue(key, event.target.value)}
                     ref={key === "project" ? projectFieldRef : undefined}
