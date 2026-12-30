@@ -52,6 +52,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        breadcrumb={text.nav[5]}
         eyebrow={text.nav[5]}
         image="/images/factory-16.jpg"
         intro={text.contactIntro}
@@ -84,19 +85,55 @@ export default function ContactPage() {
                   maxLength={index === 0 ? 120 : 254}
                   name={key}
                   onChange={(event) =>
-                    setValues({ ...values, [key]: event.target.value })
+                    setValues((current) => ({
+                      ...current,
+                      [key]: event.target.value,
+                    }))
                   }
                   required={index === 0 || index === 2}
-                  type={key === "email" ? "email" : "text"}
+                  autoComplete={
+                    key === "name"
+                      ? "name"
+                      : key === "company"
+                        ? "organization"
+                        : key === "email"
+                          ? "email"
+                          : "tel"
+                  }
+                  type={
+                    key === "email" ? "email" : key === "phone" ? "tel" : "text"
+                  }
                   value={values[key]}
                 />
+              ) : index === 4 ? (
+                <select
+                  className={field}
+                  name={key}
+                  onChange={(event) =>
+                    setValues((current) => ({
+                      ...current,
+                      [key]: event.target.value,
+                    }))
+                  }
+                  value={values[key]}
+                >
+                  <option value="">—</option>
+                  {text.stages.map((stage) => (
+                    <option key={stage} value={stage}>
+                      {stage}
+                    </option>
+                  ))}
+                </select>
               ) : (
                 <textarea
                   className={field}
                   maxLength={3000}
                   name={key}
                   onChange={(event) =>
-                    setValues({ ...values, [key]: event.target.value })
+                    setValues((current) => ({
+                      ...current,
+                      [key]: event.target.value,
+                    }))
                   }
                   rows="4"
                   value={values[key]}
@@ -109,10 +146,11 @@ export default function ContactPage() {
             disabled={state === "sending"}
             type="submit"
           >
-            {state === "sending" ? "…" : text.form[7]}
+            {state === "sending" ? text.sending : text.form[7]}
           </button>
-          {state === "sent" && <p aria-live="polite">{text.sent}</p>}
-          {state === "error" && <p aria-live="polite">{text.error}</p>}
+          <p aria-live="polite" className="sm:col-span-2">
+            {state === "sent" ? text.sent : state === "error" ? text.error : ""}
+          </p>
         </form>
       </section>
     </>

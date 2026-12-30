@@ -79,6 +79,7 @@ const shared = {
       "Send request",
     ],
     sent: "Thank you. We received your request.",
+    sending: "Sending…",
     error:
       "We could not send the enquiry. Please try again or email us directly.",
   },
@@ -133,6 +134,7 @@ const shared = {
       "Envoyer la demande",
     ],
     sent: "Merci. Votre demande a bien été reçue.",
+    sending: "Envoi en cours…",
     error: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
   },
   ar: {
@@ -176,6 +178,7 @@ const shared = {
       "إرسال الطلب",
     ],
     sent: "شكراً، لقد استلمنا طلبكم.",
+    sending: "جارٍ الإرسال…",
     error: "تعذر إرسال الطلب. يرجى المحاولة مجدداً أو مراسلتنا مباشرة.",
   },
 };
@@ -258,12 +261,198 @@ const pageImages = {
   facilities: "11",
   about: "14",
 };
+
+const pageDetails = {
+  en: {
+    serviceLabel: "Production stage",
+    outcomeLabel: "Included in this stage",
+    outcomes: [
+      ["Yarn and fabric proposals", "Prototype samples", "Fit corrections"],
+      ["Patterns and graded charts", "Construction notes", "Pattern updates"],
+      [
+        "Fabric relaxation and lay planning",
+        "Marker and size checks",
+        "Panels bundled by operation",
+      ],
+      [
+        "Operation breakdown",
+        "In-line workmanship checks",
+        "Production against the approved sample",
+      ],
+      [
+        "Finishing recipes agreed before bulk",
+        "Consistent hand-feel",
+        "Final pressing and steaming",
+      ],
+      [
+        "Measurement checks",
+        "Construction and appearance checks",
+        "Inspection records",
+      ],
+      [
+        "Folding and presentation",
+        "Labels and size checks",
+        "Carton preparation",
+      ],
+    ],
+    expertiseTitle: "Production stays tied to an approved reference.",
+    expertiseText:
+      "The technical package, signed-off sample and inspection record help each team repeat the agreed standard through bulk production.",
+    records: ["Technical package", "Approved sample", "Inspection record"],
+    equipmentTitle: "Core equipment",
+    equipment: [
+      "Single-needle lockstitch",
+      "Overlock and safety stitch",
+      "Flatlock and coverstitch",
+      "Bartack and buttonhole",
+      "Industrial cutting",
+      "CAD pattern and grading",
+      "Washing and drying",
+      "Steam pressing and finishing",
+    ],
+    areaLabels: [
+      "Production",
+      "Preparation",
+      "Development",
+      "Finishing",
+      "Quality",
+      "Dispatch",
+    ],
+    aboutLocationTitle: "Rooted in Bekalta.",
+    aboutLocationText:
+      "Bekalta is part of Tunisia’s established textile region. Proximity to yarn and fabric suppliers, trim specialists and finishing services helps the team develop product while staying close to the details.",
+    approachTitle:
+      "Understand the product. Agree the standard. Produce consistently.",
+    principles: [
+      "A clear reference for every operation",
+      "Quality checks through the process",
+      "One connected team around the garment",
+    ],
+  },
+  fr: {
+    serviceLabel: "Étape de production",
+    outcomeLabel: "Comprend notamment",
+    outcomes: [
+      [
+        "Propositions de fils et tissus",
+        "Échantillons prototypes",
+        "Corrections de bien-aller",
+      ],
+      [
+        "Patrons et tableaux gradés",
+        "Notes de montage",
+        "Mises à jour du patron",
+      ],
+      [
+        "Repos et placement du tissu",
+        "Contrôle du placement et des tailles",
+        "Panneaux regroupés par opération",
+      ],
+      [
+        "Répartition des opérations",
+        "Contrôles en ligne",
+        "Production selon l’échantillon validé",
+      ],
+      [
+        "Recettes définies avant la série",
+        "Toucher régulier",
+        "Repassage et vapeur finaux",
+      ],
+      [
+        "Contrôle des mesures",
+        "Contrôle du montage et de l’aspect",
+        "Registres d’inspection",
+      ],
+      [
+        "Pliage et présentation",
+        "Étiquettes et tailles contrôlées",
+        "Préparation des cartons",
+      ],
+    ],
+    expertiseTitle: "La production suit une référence validée.",
+    expertiseText:
+      "Le dossier technique, l’échantillon validé et le relevé de contrôle aident chaque équipe à respecter le standard convenu en série.",
+    records: ["Dossier technique", "Échantillon validé", "Relevé de contrôle"],
+    equipmentTitle: "Équipements principaux",
+    equipment: [
+      "Machines point noué",
+      "Surjeteuses et points de sécurité",
+      "Machines flatlock et recouvrement",
+      "Machines points d’arrêt et boutonnières",
+      "Coupe industrielle",
+      "Postes CAO patronage et gradation",
+      "Lavage et séchage",
+      "Repassage vapeur et finition",
+    ],
+    areaLabels: [
+      "Production",
+      "Préparation",
+      "Développement",
+      "Finition",
+      "Qualité",
+      "Expédition",
+    ],
+    aboutLocationTitle: "Ancrés à Bekalta.",
+    aboutLocationText:
+      "Bekalta fait partie de la région textile tunisienne. La proximité des fournisseurs de fils et tissus, des spécialistes des accessoires et des services de finition facilite le développement produit.",
+    approachTitle:
+      "Comprendre le produit. Définir le standard. Produire avec régularité.",
+    principles: [
+      "Une référence claire par opération",
+      "Des contrôles qualité tout au long du parcours",
+      "Une équipe réunie autour du vêtement",
+    ],
+  },
+  ar: {
+    serviceLabel: "مرحلة الإنتاج",
+    outcomeLabel: "تشمل هذه المرحلة",
+    outcomes: [
+      ["اقتراحات الخيوط والأقمشة", "عينات أولية", "تصحيحات الملاءمة"],
+      ["باترونات وجداول تدريج", "ملاحظات التركيب", "تحديثات الباترون"],
+      [
+        "إراحة القماش وتخطيط الفرش",
+        "فحص مخطط القص والمقاسات",
+        "تجميع القطع حسب العملية",
+      ],
+      ["تقسيم العمليات", "فحوصات أثناء الخياطة", "الإنتاج وفق العينة المعتمدة"],
+      ["وصفات تشطيب معتمدة قبل الإنتاج", "ملمس متناسق", "كي وبخار نهائيان"],
+      ["فحص القياسات", "فحص التركيب والمظهر", "سجلات الفحص"],
+      ["الطي والعرض", "فحص الملصقات والمقاسات", "تجهيز الكراتين"],
+    ],
+    expertiseTitle: "يرتبط الإنتاج بمرجع معتمد.",
+    expertiseText:
+      "يساعد الملف الفني والعينة المعتمدة وسجل الفحص الفريق على تكرار المعيار المتفق عليه خلال الإنتاج.",
+    records: ["الملف الفني", "العينة المعتمدة", "سجل الفحص"],
+    equipmentTitle: "المعدات الأساسية",
+    equipment: [
+      "ماكينات غرزة مستقيمة",
+      "ماكينات أوفرلوك وغرزة أمان",
+      "ماكينات فلاتلوك وغطاء",
+      "ماكينات تثبيت وعراوي",
+      "معدات قص صناعية",
+      "محطات باترون وتدريج بالحاسوب",
+      "معدات غسيل وتجفيف",
+      "كي بالبخار وتشطيب",
+    ],
+    areaLabels: ["الإنتاج", "التحضير", "التطوير", "التشطيب", "الجودة", "الشحن"],
+    aboutLocationTitle: "جذورنا في بقالطة.",
+    aboutLocationText:
+      "تقع بقالطة ضمن منطقة نسيجية عريقة في تونس. يساعد القرب من موردي الخيوط والأقمشة والإكسسوارات وخدمات التشطيب على تطوير المنتج مع متابعة التفاصيل.",
+    approachTitle: "نفهم المنتج. نتفق على المعيار. ننتج باتساق.",
+    principles: [
+      "مرجع واضح لكل عملية",
+      "فحوصات جودة طوال مسار الإنتاج",
+      "فريق واحد يعمل حول القطعة",
+    ],
+  },
+};
 export const siteContent = Object.fromEntries(
   Object.entries(shared).map(([code, content]) => [
     code,
     {
       ...content,
       ...extras[code],
+      pageDetails: pageDetails[code],
       stages: stages[code],
       pages: Object.fromEntries(
         Object.entries(extras[code].pages).map(([key, [eyebrow, title]]) => [
