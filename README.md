@@ -17,6 +17,8 @@ npm install
 npm run dev
 ```
 
+Keep the dev server running and open [http://localhost:5173/](http://localhost:5173/) in your browser. Port `5173` serves the React website.
+
 ## Run the API
 
 Requires Python 3.10+.
@@ -30,6 +32,6 @@ Copy-Item .env.example .env
 npm run api:dev
 ```
 
-Configure SMTP values in `.env` to enable contact delivery. Vite proxies `/api` calls to `http://127.0.0.1:8000`. The health endpoint is `/api/health`; FastAPI docs are at `/docs`.
+Run the API in a second terminal when using the contact form. Configure SMTP values in `.env` to enable contact delivery. Vite proxies `/api` calls to `http://127.0.0.1:8000`. The health endpoint is `/api/health`; FastAPI docs are at `http://127.0.0.1:8000/docs`. Port `8000` serves the API, not the website.
 
 `PROJECT_SUMMARY.md` contains the website overview. The original reference is preserved in `design/`, and its embedded factory photos are extracted to `public/images/`.
