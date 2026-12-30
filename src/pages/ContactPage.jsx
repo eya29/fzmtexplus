@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "../app/useLanguage.js";
 import PageHero from "../components/PageHero.jsx";
 
 export default function ContactPage() {
   const { text } = useLanguage();
+  const projectFieldRef = useRef(null);
   const [values, setValues] = useState({
     name: "",
     company: "",
@@ -33,10 +34,12 @@ export default function ContactPage() {
     project: 2000,
     message: 3000,
   };
+  const detailsMissing = !values.project.trim() && !values.message.trim();
   async function submit(event) {
     event.preventDefault();
-    if (!values.project.trim() && !values.message.trim()) {
+    if (detailsMissing) {
       setState("validation");
+      projectFieldRef.current?.focus();
       return;
     }
     setState("sending");
@@ -143,10 +146,17 @@ export default function ContactPage() {
                   </select>
                 ) : (
                   <textarea
+                    aria-describedby={
+                      state === "validation" && detailsMissing
+                        ? "contact-details-error"
+                        : undefined
+                    }
+                    aria-invalid={state === "validation" && detailsMissing}
                     className={field}
                     maxLength={3000}
                     name={key}
                     onChange={(event) => updateValue(key, event.target.value)}
+                    ref={key === "project" ? projectFieldRef : undefined}
                     rows="4"
                     value={values[key]}
                   />
@@ -174,7 +184,11 @@ export default function ContactPage() {
             >
               {state === "sending" ? text.sending : text.form[7]}
             </button>
-            <p aria-live="polite" className="sm:col-span-2">
+            <p
+              aria-live="polite"
+              className="sm:col-span-2"
+              id="contact-details-error"
+            >
               {state === "validation"
                 ? text.detailsRequired
                 : state === "sent"
