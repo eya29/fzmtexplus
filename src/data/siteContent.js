@@ -37,6 +37,14 @@ const stages = {
 const shared = {
   en: {
     nav: ["Home", "Services", "Expertise", "Facilities", "About", "Contact"],
+    accessibility: {
+      mainNavigation: "Main navigation",
+      openMenu: "Open navigation menu",
+      closeMenu: "Close navigation menu",
+      skipToContent: "Skip to main content",
+      home: "FZMTEX+ home",
+      notFound: "This page could not be found.",
+    },
     quote: "Request a quotation",
     tagline: "Knitwear · Tunisia",
     location: "Bekalta, Monastir, Tunisia",
@@ -92,6 +100,14 @@ const shared = {
       "À propos",
       "Contact",
     ],
+    accessibility: {
+      mainNavigation: "Navigation principale",
+      openMenu: "Ouvrir le menu de navigation",
+      closeMenu: "Fermer le menu de navigation",
+      skipToContent: "Aller au contenu principal",
+      home: "Accueil FZMTEX+",
+      notFound: "Cette page est introuvable.",
+    },
     quote: "Demander un devis",
     tagline: "Maille · Tunisie",
     location: "Bekalta, Monastir, Tunisie",
@@ -139,6 +155,14 @@ const shared = {
   },
   ar: {
     nav: ["الرئيسية", "الخدمات", "الخبرة", "المرافق", "من نحن", "اتصل بنا"],
+    accessibility: {
+      mainNavigation: "التنقل الرئيسي",
+      openMenu: "فتح قائمة التنقل",
+      closeMenu: "إغلاق قائمة التنقل",
+      skipToContent: "انتقل إلى المحتوى الرئيسي",
+      home: "الصفحة الرئيسية FZMTEX+",
+      notFound: "تعذر العثور على هذه الصفحة.",
+    },
     quote: "اطلب عرض سعر",
     tagline: "التريكو · تونس",
     location: "بقالطة، المنستير، تونس",
