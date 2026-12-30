@@ -11,7 +11,9 @@ import ContactPage from "../pages/ContactPage.jsx";
 
 function TopReset() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
   return null;
 }
 function updateMeta(attribute, key, content) {
