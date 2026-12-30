@@ -6,7 +6,7 @@ export default function HomePage() {
   const { text } = useLanguage();
   return (
     <>
-      <section className="relative flex min-h-[94svh] items-end overflow-hidden bg-ink text-white">
+      <section className="dark-surface relative flex min-h-[94svh] items-end overflow-hidden bg-ink text-white">
         <img
           alt="FZMTEX+ factory floor"
           className="absolute inset-0 size-full object-cover"

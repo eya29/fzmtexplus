@@ -3,7 +3,7 @@ import { useLanguage } from "../app/useLanguage.js";
 export default function CallToAction() {
   const { text } = useLanguage();
   return (
-    <section className="bg-ink py-20 text-white">
+    <section className="dark-surface bg-ink py-20 text-white">
       <div className="content-wrap grid gap-8 lg:grid-cols-2 lg:items-end">
         <div>
           <span className="text-xs font-bold uppercase tracking-widest text-white/60">

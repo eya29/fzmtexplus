@@ -73,6 +73,9 @@ a {
 .skip-link:focus {
   transform: translateY(0);
 }
+.dark-surface :focus-visible {
+  outline-color: #fff;
+}
 ::selection {
   background: #c9a993;
   color: #201b17;
@@ -84,6 +87,11 @@ a {
 @media (min-width: 768px) {
   .content-wrap {
     width: min(100% - 5rem, 78rem);
+  }
+}
+@media (max-width: 767px) {
+  .site-header nav :focus-visible {
+    outline-color: var(--color-accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

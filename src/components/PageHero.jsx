@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function PageHero({ image, eyebrow, title, intro, breadcrumb }) {
   return (
-    <section className="relative flex min-h-[72svh] items-end overflow-hidden bg-ink text-white">
+    <section className="dark-surface relative flex min-h-[72svh] items-end overflow-hidden bg-ink text-white">
       <img
         alt=""
         className="absolute inset-0 size-full object-cover"
