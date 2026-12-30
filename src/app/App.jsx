@@ -25,6 +25,18 @@ function updateMeta(attribute, key, content) {
   }
   element.setAttribute("content", content);
 }
+function updateLink(rel, href) {
+  let element = document.querySelector(`link[rel="${rel}"]`);
+  if (!element) {
+    element = document.createElement("link");
+    element.setAttribute("rel", rel);
+    document.head.append(element);
+  }
+  element.setAttribute("href", href);
+}
+function removeLink(rel) {
+  document.querySelector(`link[rel="${rel}"]`)?.remove();
+}
 function PageMetadata() {
   const { pathname } = useLocation();
   const { text } = useLanguage();
@@ -42,13 +54,36 @@ function PageMetadata() {
 
   useEffect(() => {
     document.title = title;
+    const pageUrl = new URL(normalizedPath, window.location.origin).href;
+    const socialImage = new URL(
+      "/images/factory-01.jpg",
+      window.location.origin,
+    ).href;
+    const isNotFound = route === "notFound";
+
     updateMeta("name", "description", description);
+    updateMeta(
+      "name",
+      "robots",
+      isNotFound ? "noindex, follow" : "index, follow",
+    );
     updateMeta("property", "og:title", title);
     updateMeta("property", "og:description", description);
     updateMeta("property", "og:locale", text.seo.locale);
+    updateMeta("property", "og:url", pageUrl);
+    updateMeta("property", "og:image", socialImage);
+    updateMeta("property", "og:image:alt", text.homeImageAlt[0]);
     updateMeta("name", "twitter:title", title);
     updateMeta("name", "twitter:description", description);
-  }, [description, text.seo.locale, title]);
+    updateMeta("name", "twitter:image", socialImage);
+    updateMeta("name", "twitter:image:alt", text.homeImageAlt[0]);
+
+    if (isNotFound) {
+      removeLink("canonical");
+    } else {
+      updateLink("canonical", pageUrl);
+    }
+  }, [description, normalizedPath, route, text, title]);
 
   return null;
 }
