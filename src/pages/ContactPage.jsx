@@ -12,6 +12,7 @@ export default function ContactPage() {
     service: "",
     project: "",
     message: "",
+    website: "",
   });
   const [state, setState] = useState("idle");
   const keys = [
@@ -25,6 +26,10 @@ export default function ContactPage() {
   ];
   async function submit(event) {
     event.preventDefault();
+    if (!values.project.trim() && !values.message.trim()) {
+      setState("validation");
+      return;
+    }
     setState("sending");
     try {
       const response = await fetch("/api/contact", {
@@ -42,6 +47,7 @@ export default function ContactPage() {
         service: "",
         project: "",
         message: "",
+        website: "",
       });
     } catch {
       setState("error");
@@ -49,6 +55,10 @@ export default function ContactPage() {
   }
   const field =
     "mt-2 w-full border border-rule bg-white/60 px-4 py-3 outline-none focus:border-accent";
+  function updateValue(key, value) {
+    setValues((current) => ({ ...current, [key]: value }));
+    setState((current) => (current === "validation" ? "idle" : current));
+  }
   return (
     <>
       <PageHero
@@ -72,7 +82,11 @@ export default function ContactPage() {
             +216 50 621 809
           </a>
         </aside>
-        <form className="grid gap-5 sm:grid-cols-2" onSubmit={submit}>
+        <form
+          aria-busy={state === "sending"}
+          className="grid gap-5 sm:grid-cols-2"
+          onSubmit={submit}
+        >
           {keys.map((key, index) => (
             <label
               className={`text-sm font-semibold ${index > 3 ? "sm:col-span-2" : ""}`}
@@ -84,12 +98,7 @@ export default function ContactPage() {
                   className={field}
                   maxLength={index === 0 ? 120 : 254}
                   name={key}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      [key]: event.target.value,
-                    }))
-                  }
+                  onChange={(event) => updateValue(key, event.target.value)}
                   required={index === 0 || index === 2}
                   autoComplete={
                     key === "name"
@@ -109,12 +118,7 @@ export default function ContactPage() {
                 <select
                   className={field}
                   name={key}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      [key]: event.target.value,
-                    }))
-                  }
+                  onChange={(event) => updateValue(key, event.target.value)}
                   value={values[key]}
                 >
                   <option value="">—</option>
@@ -141,6 +145,21 @@ export default function ContactPage() {
               )}
             </label>
           ))}
+          <label
+            aria-hidden="true"
+            className="sr-only"
+            htmlFor="contact-website"
+          >
+            Website
+            <input
+              autoComplete="off"
+              id="contact-website"
+              name="website"
+              onChange={(event) => updateValue("website", event.target.value)}
+              tabIndex={-1}
+              value={values.website}
+            />
+          </label>
           <button
             className="w-fit rounded-full bg-ink px-6 py-3 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-60"
             disabled={state === "sending"}
@@ -149,7 +168,13 @@ export default function ContactPage() {
             {state === "sending" ? text.sending : text.form[7]}
           </button>
           <p aria-live="polite" className="sm:col-span-2">
-            {state === "sent" ? text.sent : state === "error" ? text.error : ""}
+            {state === "validation"
+              ? text.detailsRequired
+              : state === "sent"
+                ? text.sent
+                : state === "error"
+                  ? text.error
+                  : ""}
           </p>
         </form>
       </section>

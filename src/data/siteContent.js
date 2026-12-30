@@ -119,6 +119,7 @@ const shared = {
     ],
     sent: "Thank you. We received your request.",
     sending: "Sending…",
+    detailsRequired: "Add a project description or a message before sending.",
     error:
       "We could not send the enquiry. Please try again or email us directly.",
   },
@@ -213,6 +214,8 @@ const shared = {
     ],
     sent: "Merci. Votre demande a bien été reçue.",
     sending: "Envoi en cours…",
+    detailsRequired:
+      "Ajoutez une description du projet ou un message avant l’envoi.",
     error: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
   },
   ar: {
@@ -296,6 +299,7 @@ const shared = {
     ],
     sent: "شكراً، لقد استلمنا طلبكم.",
     sending: "جارٍ الإرسال…",
+    detailsRequired: "أضيفوا وصفاً للمشروع أو رسالة قبل الإرسال.",
     error: "تعذر إرسال الطلب. يرجى المحاولة مجدداً أو مراسلتنا مباشرة.",
   },
 };
