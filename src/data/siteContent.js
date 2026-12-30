@@ -1,0 +1,276 @@
+export const languages = [
+  { code: "en", label: "EN", direction: "ltr", name: "English" },
+  { code: "fr", label: "FR", direction: "ltr", name: "Français" },
+  { code: "ar", label: "AR", direction: "rtl", name: "العربية" },
+];
+
+const stages = {
+  en: [
+    "Product development",
+    "Pattern making",
+    "Cutting",
+    "Garment manufacturing",
+    "Washing & finishing",
+    "Quality control",
+    "Packaging",
+  ],
+  fr: [
+    "Développement produit",
+    "Patronage",
+    "Coupe",
+    "Confection",
+    "Lavage et finition",
+    "Contrôle qualité",
+    "Emballage",
+  ],
+  ar: [
+    "تطوير المنتج",
+    "إعداد الباترون",
+    "القص",
+    "تصنيع الملابس",
+    "الغسيل والتشطيب",
+    "مراقبة الجودة",
+    "التعبئة",
+  ],
+};
+
+const shared = {
+  en: {
+    nav: ["Home", "Services", "Expertise", "Facilities", "About", "Contact"],
+    quote: "Request a quotation",
+    tagline: "Knitwear · Tunisia",
+    location: "Bekalta, Monastir, Tunisia",
+    hero: "Knitwear, made with the discipline of a factory.",
+    intro:
+      "From pattern to packed carton, every stage of your garment is made and checked in Bekalta, Monastir.",
+    homeKicker: "Tunisia · Knitwear manufacturing",
+    aboutTitle:
+      "A manufacturing partner for brands that need a reliable factory.",
+    aboutText:
+      "We bring product development, pattern making, cutting, sewing, finishing and quality control together in one connected process.",
+    processTitle: "Seven connected stages.",
+    processText:
+      "Each stage prepares the next, from first sample to final packing. The process stays visible from start to finish.",
+    facilitiesTitle: "A factory organised around the garment.",
+    facilitiesText:
+      "Sewing lines, cutting tables, pattern stations, washing and finishing equipment work as one connected facility.",
+    cta: "Ready to talk about your collection?",
+    ctaText:
+      "Tell us what you need produced and we will review the project with you.",
+    pageIntro:
+      "Explore the people, equipment and production method behind every garment.",
+    stages: [
+      "Turn a design brief into a wearable knit and an approved sample.",
+      "Patterns developed and graded for your size range.",
+      "Fabric laid and cut to the approved pattern.",
+      "Sewing and assembly on the production floor.",
+      "Wash, soften and press to the agreed reference.",
+      "Measurements, construction and finishing checked against the standard.",
+      "Folded, labelled and packed to dispatch requirements.",
+    ],
+    form: [
+      "Name",
+      "Company",
+      "Email",
+      "Phone",
+      "Service needed",
+      "Project description",
+      "Additional message",
+      "Send request",
+    ],
+    sent: "Thank you. We received your request.",
+    error:
+      "We could not send the enquiry. Please try again or email us directly.",
+  },
+  fr: {
+    nav: [
+      "Accueil",
+      "Services",
+      "Expertise",
+      "Installations",
+      "À propos",
+      "Contact",
+    ],
+    quote: "Demander un devis",
+    tagline: "Maille · Tunisie",
+    location: "Bekalta, Monastir, Tunisie",
+    hero: "La maille, fabriquée avec la rigueur d’une usine.",
+    intro:
+      "Du patron au carton emballé, chaque étape de votre vêtement est réalisée et contrôlée à Bekalta, Monastir.",
+    homeKicker: "Tunisie · Fabrication de maille",
+    aboutTitle:
+      "Un partenaire de fabrication pour les marques en quête de fiabilité.",
+    aboutText:
+      "Nous réunissons le développement produit, le patronage, la coupe, la confection, la finition et le contrôle qualité.",
+    processTitle: "Sept étapes liées entre elles.",
+    processText:
+      "Chaque étape prépare la suivante, du premier échantillon à l’emballage final. Le processus reste visible du début à la fin.",
+    facilitiesTitle: "Une usine organisée autour du vêtement.",
+    facilitiesText:
+      "Lignes de couture, tables de coupe, postes de patronage, lavage et finition forment un atelier intégré.",
+    cta: "Parlons de votre collection.",
+    ctaText:
+      "Présentez-nous votre projet de production et nous l’étudierons avec vous.",
+    pageIntro:
+      "Découvrez l’équipe, les équipements et le processus derrière chaque vêtement.",
+    stages: [
+      "Transformer le brief en maille et en premier échantillon validé.",
+      "Patrons développés et gradés pour votre gamme de tailles.",
+      "Tissu étalé et coupé selon le patron validé.",
+      "Couture et assemblage dans l’atelier de production.",
+      "Lavage, assouplissement et repassage selon la référence convenue.",
+      "Mesures, construction et finition contrôlées selon le standard.",
+      "Pliage, étiquetage et emballage selon les exigences d’expédition.",
+    ],
+    form: [
+      "Nom",
+      "Entreprise",
+      "E-mail",
+      "Téléphone",
+      "Service souhaité",
+      "Description du projet",
+      "Message complémentaire",
+      "Envoyer la demande",
+    ],
+    sent: "Merci. Votre demande a bien été reçue.",
+    error: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
+  },
+  ar: {
+    nav: ["الرئيسية", "الخدمات", "الخبرة", "المرافق", "من نحن", "اتصل بنا"],
+    quote: "اطلب عرض سعر",
+    tagline: "التريكو · تونس",
+    location: "بقالطة، المنستير، تونس",
+    hero: "تريكو مصنوع بانضباط المصنع.",
+    intro:
+      "من الباترون إلى الكرتون، تُصنع كل مرحلة من ملابسكم وتُفحص في بقالطة، المنستير.",
+    homeKicker: "تونس · تصنيع التريكو",
+    aboutTitle: "شريك تصنيع للعلامات التجارية التي تبحث عن مصنع موثوق.",
+    aboutText:
+      "نجمع تطوير المنتج والباترون والقص والخياطة والتشطيب ومراقبة الجودة ضمن مسار واحد.",
+    processTitle: "سبع مراحل مترابطة.",
+    processText:
+      "تمهد كل مرحلة لما يليها، من العينة الأولى إلى التعبئة النهائية، مع وضوح المسار من البداية للنهاية.",
+    facilitiesTitle: "مصنع منظم حول القطعة.",
+    facilitiesText:
+      "تعمل خطوط الخياطة وطاولات القص ومحطات الباترون ومعدات الغسيل والتشطيب كمنشأة مترابطة.",
+    cta: "هل ترغبون في مناقشة مجموعتكم؟",
+    ctaText: "أرسلوا تفاصيل الإنتاج المطلوب وسندرس المشروع معكم.",
+    pageIntro: "اكتشفوا الفريق والمعدات ومسار الإنتاج وراء كل قطعة.",
+    stages: [
+      "تحويل فكرة التصميم إلى تريكو وعينة معتمدة.",
+      "إعداد الباترون وتدريجه لمقاساتكم.",
+      "فرش القماش وقصه وفق الباترون المعتمد.",
+      "الخياطة والتجميع في ورشة الإنتاج.",
+      "الغسيل والتنعيم والكي وفق المرجع المتفق عليه.",
+      "فحص القياسات والتركيب والتشطيب وفق المعيار.",
+      "طي القطع ووضع الملصقات وتعبئتها للشحن.",
+    ],
+    form: [
+      "الاسم",
+      "الشركة",
+      "البريد الإلكتروني",
+      "الهاتف",
+      "الخدمة المطلوبة",
+      "وصف المشروع",
+      "رسالة إضافية",
+      "إرسال الطلب",
+    ],
+    sent: "شكراً، لقد استلمنا طلبكم.",
+    error: "تعذر إرسال الطلب. يرجى المحاولة مجدداً أو مراسلتنا مباشرة.",
+  },
+};
+
+const extras = {
+  en: {
+    contactTitle: "Tell us about your production enquiry.",
+    contactIntro:
+      "Send your styles, quantities and delivery expectations. We will review the project with you.",
+    stageDescriptions: [
+      "A wearable knit and first approved sample.",
+      "Accurate blocks graded across the size range.",
+      "Fabric panels prepared to the approved marker.",
+      "Operations balanced across the production line.",
+      "A consistent hand-feel and finish.",
+      "Checks against approved measurements and sample.",
+      "Packed to the agreed shipment requirements.",
+    ],
+    pages: {
+      services: ["What we do", "From first sample to dispatch."],
+      expertise: [
+        "Production expertise",
+        "Seven stages. One connected process.",
+      ],
+      facilities: ["Our facilities", "A factory organised around the garment."],
+      about: ["About FZMTEX+", "Textile expertise, applied with discipline."],
+    },
+  },
+  fr: {
+    contactTitle: "Parlons de votre projet de production.",
+    contactIntro:
+      "Envoyez-nous vos modèles, quantités et délais souhaités. Nous étudierons votre projet.",
+    stageDescriptions: [
+      "Une maille portable et un premier échantillon validé.",
+      "Des bases précises gradées pour la gamme de tailles.",
+      "Des panneaux coupés selon le placement validé.",
+      "Des opérations équilibrées sur la ligne de production.",
+      "Un toucher et une finition constants.",
+      "Des contrôles selon les mesures et l’échantillon validés.",
+      "Un emballage adapté aux exigences d’expédition.",
+    ],
+    pages: {
+      services: ["Nos services", "Du premier échantillon à l’expédition."],
+      expertise: ["Notre expertise", "Sept étapes. Un processus intégré."],
+      facilities: [
+        "Nos installations",
+        "Une usine organisée autour du vêtement.",
+      ],
+      about: [
+        "À propos de FZMTEX+",
+        "Une expertise textile appliquée avec rigueur.",
+      ],
+    },
+  },
+  ar: {
+    contactTitle: "أرسلوا تفاصيل طلب الإنتاج.",
+    contactIntro:
+      "أرسلوا الموديلات والكميات ومواعيد التسليم المتوقعة لندرس المشروع معكم.",
+    stageDescriptions: [
+      "تريكو عملي وعينة أولى معتمدة.",
+      "باترونات دقيقة ومدرجة للمقاسات.",
+      "قص القماش وفق مخطط القص المعتمد.",
+      "توزيع العمليات على خط الإنتاج.",
+      "ملمس وتشطيب ثابتان.",
+      "فحوصات وفق القياسات والعينة المعتمدة.",
+      "تعبئة وفق متطلبات الشحن المتفق عليها.",
+    ],
+    pages: {
+      services: ["خدماتنا", "من العينة الأولى إلى الشحن."],
+      expertise: ["خبرتنا الإنتاجية", "سبع مراحل ضمن مسار واحد."],
+      facilities: ["منشآتنا", "مصنع منظم حول القطعة."],
+      about: ["عن FZMTEX+", "خبرة نسيجية تُطبق بانضباط."],
+    },
+  },
+};
+
+const pageImages = {
+  services: "02",
+  expertise: "06",
+  facilities: "11",
+  about: "14",
+};
+export const siteContent = Object.fromEntries(
+  Object.entries(shared).map(([code, content]) => [
+    code,
+    {
+      ...content,
+      ...extras[code],
+      stages: stages[code],
+      pages: Object.fromEntries(
+        Object.entries(extras[code].pages).map(([key, [eyebrow, title]]) => [
+          key,
+          { eyebrow, title, intro: content.pageIntro, image: pageImages[key] },
+        ]),
+      ),
+    },
+  ]),
+);
