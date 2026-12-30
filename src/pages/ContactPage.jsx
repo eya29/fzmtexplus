@@ -24,6 +24,15 @@ export default function ContactPage() {
     "project",
     "message",
   ];
+  const fieldLimits = {
+    name: 120,
+    company: 160,
+    email: 254,
+    phone: 40,
+    service: 120,
+    project: 2000,
+    message: 3000,
+  };
   async function submit(event) {
     event.preventDefault();
     if (!values.project.trim() && !values.message.trim()) {
@@ -96,7 +105,7 @@ export default function ContactPage() {
               {index < 4 ? (
                 <input
                   className={field}
-                  maxLength={index === 0 ? 120 : 254}
+                  maxLength={fieldLimits[key]}
                   name={key}
                   onChange={(event) => updateValue(key, event.target.value)}
                   required={index === 0 || index === 2}
@@ -133,12 +142,7 @@ export default function ContactPage() {
                   className={field}
                   maxLength={3000}
                   name={key}
-                  onChange={(event) =>
-                    setValues((current) => ({
-                      ...current,
-                      [key]: event.target.value,
-                    }))
-                  }
+                  onChange={(event) => updateValue(key, event.target.value)}
                   rows="4"
                   value={values[key]}
                 />
