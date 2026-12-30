@@ -3,7 +3,7 @@ from smtplib import SMTP, SMTP_SSL
 
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -41,6 +41,13 @@ class ContactRequest(BaseModel):
     service: str = Field(default="", max_length=120)
     project: str = Field(default="", max_length=2000)
     message: str = Field(default="", max_length=3000)
+    website: str = Field(default="", max_length=160)
+
+    @model_validator(mode="after")
+    def require_enquiry_details(self) -> "ContactRequest":
+        if not self.website and not (self.project or self.message):
+            raise ValueError("A project description or message is required.")
+        return self
 
 
 @app.get("/api/health")
@@ -82,5 +89,7 @@ def deliver(enquiry: ContactRequest) -> None:
 
 @app.post("/api/contact", status_code=status.HTTP_202_ACCEPTED)
 def submit_contact(enquiry: ContactRequest) -> dict[str, str]:
+    if enquiry.website:
+        return {"status": "accepted"}
     deliver(enquiry)
     return {"status": "accepted"}
