@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.venv/
+design/
+public/images/
+package-lock.json
