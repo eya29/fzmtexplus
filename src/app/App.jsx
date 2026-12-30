@@ -14,6 +14,42 @@ function TopReset() {
   useEffect(() => window.scrollTo({ top: 0, behavior: "instant" }), [pathname]);
   return null;
 }
+function updateMeta(attribute, key, content) {
+  let element = document.querySelector(`meta[${attribute}="${key}"]`);
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attribute, key);
+    document.head.append(element);
+  }
+  element.setAttribute("content", content);
+}
+function PageMetadata() {
+  const { pathname } = useLocation();
+  const { text } = useLanguage();
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const route =
+    {
+      "/": "home",
+      "/services": "services",
+      "/expertise": "expertise",
+      "/facilities": "facilities",
+      "/about": "about",
+      "/contact": "contact",
+    }[normalizedPath] ?? "notFound";
+  const [title, description] = text.seo[route];
+
+  useEffect(() => {
+    document.title = title;
+    updateMeta("name", "description", description);
+    updateMeta("property", "og:title", title);
+    updateMeta("property", "og:description", description);
+    updateMeta("property", "og:locale", text.seo.locale);
+    updateMeta("name", "twitter:title", title);
+    updateMeta("name", "twitter:description", description);
+  }, [description, text.seo.locale, title]);
+
+  return null;
+}
 function NotFound() {
   const { text } = useLanguage();
   return (
@@ -30,6 +66,7 @@ function SiteRoutes() {
   return (
     <>
       <TopReset />
+      <PageMetadata />
       <a className="skip-link" href="#main-content">
         {text.accessibility.skipToContent}
       </a>

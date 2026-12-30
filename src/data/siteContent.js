@@ -36,6 +36,37 @@ const stages = {
 
 const shared = {
   en: {
+    seo: {
+      locale: "en_US",
+      home: [
+        "Knitwear Manufacturing in Tunisia | FZMTEX+",
+        "FZMTEX+ develops and manufactures knitwear in Bekalta, Monastir, Tunisia. Explore our services, factory and production process.",
+      ],
+      services: [
+        "Knitwear Production Services | FZMTEX+",
+        "Explore FZMTEX+ services, from product development and pattern making through garment production, finishing, quality control and packing.",
+      ],
+      expertise: [
+        "Garment Production Expertise | FZMTEX+",
+        "Learn how FZMTEX+ coordinates the seven stages of knitwear production around approved samples and quality checks.",
+      ],
+      facilities: [
+        "Knitwear Factory Facilities | FZMTEX+",
+        "See the production areas and equipment at FZMTEX+, a knitwear manufacturer based in Bekalta, Monastir, Tunisia.",
+      ],
+      about: [
+        "About FZMTEX+ | Knitwear Manufacturer in Tunisia",
+        "Meet FZMTEX+, a knitwear manufacturer in Bekalta, Tunisia, and learn about its connected approach to garment production.",
+      ],
+      contact: [
+        "Contact FZMTEX+ | Request a Production Quote",
+        "Contact FZMTEX+ in Bekalta, Monastir, Tunisia to discuss knitwear development, manufacturing and production enquiries.",
+      ],
+      notFound: [
+        "Page Not Found | FZMTEX+",
+        "The page you requested could not be found. Visit FZMTEX+ to explore our knitwear production services.",
+      ],
+    },
     nav: ["Home", "Services", "Expertise", "Facilities", "About", "Contact"],
     accessibility: {
       mainNavigation: "Main navigation",
@@ -92,6 +123,37 @@ const shared = {
       "We could not send the enquiry. Please try again or email us directly.",
   },
   fr: {
+    seo: {
+      locale: "fr_FR",
+      home: [
+        "Fabrication de maille en Tunisie | FZMTEX+",
+        "FZMTEX+ développe et fabrique des vêtements en maille à Bekalta, Monastir, en Tunisie. Découvrez nos services, notre usine et notre processus.",
+      ],
+      services: [
+        "Services de confection en maille | FZMTEX+",
+        "Découvrez les services de FZMTEX+, du développement produit au patronage, à la confection, à la finition, au contrôle qualité et à l’emballage.",
+      ],
+      expertise: [
+        "Expertise en confection | FZMTEX+",
+        "Découvrez comment FZMTEX+ coordonne les sept étapes de confection autour des échantillons validés et des contrôles qualité.",
+      ],
+      facilities: [
+        "Usine de confection et équipements | FZMTEX+",
+        "Découvrez les ateliers et équipements de FZMTEX+, fabricant de maille à Bekalta, Monastir, en Tunisie.",
+      ],
+      about: [
+        "À propos de FZMTEX+ | Fabricant de maille en Tunisie",
+        "Découvrez FZMTEX+, fabricant de maille à Bekalta, en Tunisie, et son approche intégrée de la confection.",
+      ],
+      contact: [
+        "Contacter FZMTEX+ | Demande de devis",
+        "Contactez FZMTEX+ à Bekalta, Monastir, en Tunisie pour parler de développement, de confection et de production de maille.",
+      ],
+      notFound: [
+        "Page introuvable | FZMTEX+",
+        "La page demandée est introuvable. Consultez FZMTEX+ et découvrez nos services de confection en maille.",
+      ],
+    },
     nav: [
       "Accueil",
       "Services",
@@ -154,6 +216,37 @@ const shared = {
     error: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
   },
   ar: {
+    seo: {
+      locale: "ar_TN",
+      home: [
+        "تصنيع التريكو في تونس | FZMTEX+",
+        "تطور FZMTEX+ وتصنع ملابس التريكو في بقالطة، المنستير، تونس. اكتشفوا خدماتنا ومصنعنا ومسار الإنتاج.",
+      ],
+      services: [
+        "خدمات تصنيع التريكو | FZMTEX+",
+        "اكتشفوا خدمات FZMTEX+ من تطوير المنتج والباترون إلى التصنيع والتشطيب ومراقبة الجودة والتعبئة.",
+      ],
+      expertise: [
+        "خبرة تصنيع الملابس | FZMTEX+",
+        "تعرفوا على تنسيق FZMTEX+ لمراحل إنتاج التريكو السبع وفق عينات معتمدة وفحوصات جودة.",
+      ],
+      facilities: [
+        "مصنع ومعدات التريكو | FZMTEX+",
+        "تعرفوا على مناطق الإنتاج والمعدات في FZMTEX+، مصنع التريكو في بقالطة، المنستير، تونس.",
+      ],
+      about: [
+        "عن FZMTEX+ | مصنع تريكو في تونس",
+        "تعرفوا على FZMTEX+، مصنع التريكو في بقالطة، تونس، ونهجها المتكامل في تصنيع الملابس.",
+      ],
+      contact: [
+        "اتصلوا بـ FZMTEX+ | طلب عرض إنتاج",
+        "تواصلوا مع FZMTEX+ في بقالطة، المنستير، تونس لمناقشة تطوير وتصنيع وإنتاج التريكو.",
+      ],
+      notFound: [
+        "الصفحة غير موجودة | FZMTEX+",
+        "تعذر العثور على الصفحة المطلوبة. تفضلوا بزيارة FZMTEX+ لاستكشاف خدمات تصنيع التريكو.",
+      ],
+    },
     nav: ["الرئيسية", "الخدمات", "الخبرة", "المرافق", "من نحن", "اتصل بنا"],
     accessibility: {
       mainNavigation: "التنقل الرئيسي",
