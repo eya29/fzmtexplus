@@ -49,6 +49,10 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
+      if (response.status === 503) {
+        setState("setupRequired");
+        return;
+      }
       if (!response.ok) throw new Error("Request failed");
       setState("sent");
       setValues({
@@ -191,11 +195,24 @@ export default function ContactPage() {
             >
               {state === "validation"
                 ? text.detailsRequired
-                : state === "sent"
-                  ? text.sent
-                  : state === "error"
-                    ? text.error
-                    : ""}
+                : state === "setupRequired"
+                  ? text.setupRequired
+                  : state === "sent"
+                    ? text.sent
+                    : state === "error"
+                      ? text.error
+                      : ""}
+              {state === "setupRequired" && (
+                <>
+                  {" "}
+                  <a
+                    className="underline underline-offset-4"
+                    href="mailto:fzmtexdirection@gmail.com"
+                  >
+                    fzmtexdirection@gmail.com
+                  </a>
+                </>
+              )}
             </p>
           </fieldset>
         </form>
