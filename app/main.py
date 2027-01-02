@@ -6,6 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+SMTP_EXAMPLE_VALUES = {
+    "smtp.example.com",
+    "your-smtp-username",
+    "your-smtp-password",
+    "website@example.com",
+}
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
@@ -56,7 +63,15 @@ def health() -> dict[str, str]:
 
 
 def deliver(enquiry: ContactRequest) -> None:
-    if not all((settings.smtp_host, settings.smtp_sender, settings.smtp_username, settings.smtp_password)):
+    smtp_values = (
+        settings.smtp_host,
+        settings.smtp_sender,
+        settings.smtp_username,
+        settings.smtp_password,
+    )
+    if not all(smtp_values) or any(
+        value.casefold() in SMTP_EXAMPLE_VALUES for value in smtp_values
+    ):
         raise HTTPException(status_code=503, detail="The enquiry service is not configured yet.")
     message = EmailMessage()
     message["Subject"] = f"Website enquiry from {enquiry.name}"

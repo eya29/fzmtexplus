@@ -58,7 +58,7 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Replace the SMTP example values in `.env` with the mail server settings used to deliver enquiries. Keep `.env` private; it is ignored by Git.
+Fill in the SMTP host, port, username, password, and sender in `.env` using the mail server settings used to deliver enquiries. The example leaves SMTP fields blank, so the API reports email delivery as unconfigured until real settings are entered. Keep `.env` private; it is ignored by Git.
 
 With the virtual environment active, start the website and API together:
 

@@ -125,6 +125,7 @@ const shared = {
     sent: "Thank you. We received your request.",
     sending: "Sending…",
     detailsRequired: "Add a project description or a message before sending.",
+    setupRequired: "Email delivery is not configured. Email us directly at",
     error:
       "We could not send the enquiry. Please try again or email us directly.",
   },
@@ -226,6 +227,7 @@ const shared = {
     sending: "Envoi en cours…",
     detailsRequired:
       "Ajoutez une description du projet ou un message avant l’envoi.",
+    setupRequired: "L’envoi d’e-mails n’est pas configuré. Écrivez-nous à",
     error: "L’envoi a échoué. Réessayez ou écrivez-nous directement.",
   },
   ar: {
@@ -315,6 +317,7 @@ const shared = {
     sent: "شكراً، لقد استلمنا طلبكم.",
     sending: "جارٍ الإرسال…",
     detailsRequired: "أضيفوا وصفاً للمشروع أو رسالة قبل الإرسال.",
+    setupRequired: "لم يتم إعداد إرسال البريد الإلكتروني. راسلونا مباشرة على",
     error: "تعذر إرسال الطلب. يرجى المحاولة مجدداً أو مراسلتنا مباشرة.",
   },
 };
